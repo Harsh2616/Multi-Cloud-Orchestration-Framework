@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-Cloud Service Orchestration Framework</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Login / Sign Up Landing Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-backdrop"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#2563eb"/>
+            <path d="M9 20.5 16 10l7 10.5M11.8 17h8.4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="23" r="2" fill="#93c5fd"/>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-title">Multi-Cloud Service Orchestration</div>
+          <div class="auth-sub">Nexora Cloud Operations Platform</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div id="auth-name-group" class="auth-field hidden">
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" placeholder="e.g. Alex Rivera" autocomplete="name"/>
+        </div>
+        <div class="auth-field">
+          <label for="auth-email">Email or Username</label>
+          <input id="auth-email" type="text" placeholder="admin@nexora.io or admin" required autocomplete="username"/>
+        </div>
+        <div class="auth-field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="••••••••" required autocomplete="current-password"/>
+        </div>
+        <div id="auth-error" class="auth-error hidden"></div>
+        <button type="submit" class="auth-submit" id="auth-submit-btn">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button type="button" class="auth-google-btn" id="auth-google-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#2563eb"/>
+          <path d="M9 20.5 16 10l7 10.5M11.8 17h8.4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="23" r="2" fill="#93c5fd"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Nexora</div>
+        <div class="brand-sub">Cloud Operations</div>
+      </div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <div class="nav-section-label">Workspace</div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-view="dashboard">
+          <svg class="nav-icon" viewBox="0 0 20 20"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </li>
+        <li class="nav-item" data-view="clouds">
+          <svg class="nav-icon" viewBox="0 0 20 20"><path d="M6.2 15h8.3a3.5 3.5 0 0 0 .7-6.9A5 5 0 0 0 5.6 7.2 3.9 3.9 0 0 0 6.2 15Z"/></svg>
+          <span>Cloud inventory</span>
+        </li>
+        <li class="nav-item" data-view="vnf">
+          <svg class="nav-icon" viewBox="0 0 20 20"><path d="m10 2 7 4v8l-7 4-7-4V6l7-4Z"/><path d="m3 6 7 4 7-4M10 10v8"/></svg>
+          <span>VNF manager</span>
+        </li>
+        <li class="nav-item" data-view="orchestration">
+          <svg class="nav-icon" viewBox="0 0 20 20"><circle cx="5" cy="10" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M7 9l6-3M7 11l6 3"/></svg>
+          <span>Orchestration</span>
+        </li>
+        <li class="nav-item" data-view="telemetry">
+          <svg class="nav-icon" viewBox="0 0 20 20"><path d="M3 13h3l2-7 4 9 2-5h3"/></svg>
+          <span>Live telemetry</span>
+          <span class="live-dot"></span>
+        </li>
+        <li class="nav-item" data-view="topology">
+          <svg class="nav-icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2"/><circle cx="4" cy="5" r="1.5"/><circle cx="16" cy="5" r="1.5"/><circle cx="5" cy="16" r="1.5"/><circle cx="15" cy="16" r="1.5"/><path d="m5.4 6.1 3.2 2.6m5.9-2.6-3.1 2.6M6.1 14.8l2.5-2.6m5.3 2.6-2.5-2.6"/></svg>
+          <span>Topology</span>
+        </li>
+        <li class="nav-item" data-view="yang">
+          <svg class="nav-icon" viewBox="0 0 20 20"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4"/></svg>
+          <span>YANG models</span>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-label">Connecting…</span>
+      </div>
+      <div class="account">
+        <div class="account-avatar" id="account-avatar">NO</div>
+        <div class="account-meta">
+          <strong id="account-name">Nexora Ops</strong>
+          <span id="account-role">Administrator</span>
+        </div>
+        <button type="button" id="logout-btn" class="logout-btn" title="Sign Out" aria-label="Sign Out">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 class="page-title" id="page-title">Overview</h1>
+        <span class="live-badge hidden" id="live-badge"><span></span> Live</span>
+      </div>
+      <div class="topbar-right">
+        <span class="clock" id="clock"></span>
+        <button class="icon-button" id="refresh-btn" title="Refresh" aria-label="Refresh">
+          <svg viewBox="0 0 20 20"><path d="M16 6V2m0 4h-4M4 14v4m0-4h4"/><path d="M15.5 4A8 8 0 0 1 17 13M4.5 16A8 8 0 0 1 3 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <div id="view-dashboard"    class="view active"></div>
+      <div id="view-clouds"       class="view"></div>
+      <div id="view-vnf"          class="view"></div>
+      <div id="view-orchestration"class="view"></div>
+      <div id="view-telemetry"    class="view"></div>
+      <div id="view-topology"     class="view"></div>
+      <div id="view-yang"         class="view"></div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/clouds.js"></script>
+  <script src="js/vnfManager.js"></script>
+  <script src="js/orchestration.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/topology.js"></script>
+  <script src="js/yang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
